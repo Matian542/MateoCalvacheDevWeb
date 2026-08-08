@@ -1,7 +1,9 @@
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-      © {new Date().getFullYear()} Tu Nombre. Hecho con React + TypeScript.
+    <footer className="border-t border-white/[.08]">
+      <div className="mx-auto max-w-6xl px-14 py-6.5 font-mono text-[12.5px] text-zinc-600">
+        <span>© {new Date().getFullYear()} Mateo Calvache · Quito, EC</span>
+      </div>
     </footer>
   )
 }
