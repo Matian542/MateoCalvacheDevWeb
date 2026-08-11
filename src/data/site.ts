@@ -35,33 +35,19 @@ export const PROJECTS: Project[] = [
     title: 'KipuData',
     tag: 'Full-stack',
     description: 'Plataforma de datos con panel propio.',
-    long: 'Frontend en React + TypeScript sobre Vite y backend propio. Modelado y consultas en PostgreSQL.',
+    long: 'Gestión para tiendas de barrio: ventas, inventario, fiados con scoring de riesgo crediticio y recomendaciones vía reglas de asociación (Apriori).',
     stack: 'React · TypeScript · Vite · PostgreSQL',
     repoUrl: 'https://github.com/Matian542/KipuData-Frontend',
+    liveUrl: 'https://kipudata.mateocalvache.dev/login',
   },
   {
-    title: 'CineMax',
-    tag: 'Desktop',
-    description: 'Gestión integral de un sistema de cines.',
-    long: 'Empleados, roles, venta de boletos, salas, reportes y facturación en PDF.',
-    stack: 'Java 17 · JavaFX · PostgreSQL',
-    repoUrl: 'https://github.com/CineMax-Diseno-De-Software-GR3SW/CineMax',
-  },
-  {
-    title: 'Byte_Click',
-    tag: 'E-commerce',
-    description: 'Tienda online completa con pagos reales.',
-    long: 'Autenticación, carrito, panel de administración, pagos con Stripe y búsqueda con Algolia.',
-    stack: 'Next.js 14 · Firebase · Stripe · Algolia',
-    repoUrl: 'https://github.com/Matein0411/Byte_Click',
-  },
-  {
-    title: 'Automatizar correos',
-    tag: 'Automatización',
-    description: 'Scraping y envío programado de correos.',
-    long: 'Bot que recolecta datos, los procesa y dispara correos en horarios definidos.',
-    stack: 'Python · Selenium',
-    repoUrl: 'https://github.com/Matian542/Automatizar-correos',
+    title: 'Orum',
+    tag: 'Fintech',
+    description: 'Finanzas personales automatizadas desde tu correo.',
+    long: 'Finanzas personales automatizadas: lee tus correos bancarios de Gmail, clasifica movimientos y comercio, y arma un dashboard con reportes diarios y recordatorios de pagos recurrentes.',
+    stack: 'React · Vite · Supabase · Recharts',
+    repoUrl: 'https://github.com/Matian542/Orum',
+    liveUrl: 'https://orum-eta.vercel.app',
   },
 ]
 
@@ -76,25 +62,22 @@ export interface TimelineEntry {
 
 export const TIMELINE: TimelineEntry[] = [
   {
-    period: '2023 — ACTUALIDAD',
-    title: 'Ingeniería de Software',
-    subtitle: 'Escuela Politécnica Nacional · Quito',
-    tags: ['Bases de datos', 'Diseño de software', 'Verificación y validación'],
+    period: '2026 — ACTUALIDAD',
+    title: 'AI Engineer',
+    subtitle: 'Manticore Labs',
+    note: 'Desarrollo de portales corporativos y automatización de procesos internos orquestados con IA. Integración avanzada multiplataforma con diversas tecnologías.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Notion API', 'OpenSpec'],
     dot: 'neon',
   },
   {
     period: '2025 — 2026',
-    title: 'Proyectos full-stack por encargo',
-    subtitle: 'Óptica Latitud Visual · KipuData',
-    note: 'Modelado de datos en PostgreSQL, APIs y frontend en React. Del requerimiento al despliegue.',
+    title: 'Desarrollador Full Stack',
+    subtitle: 'ACCIA S.A.',
+    note: 'Automatización de procesos de contratación pública (SERCOP) para el sector constructor. Desarrollo de aplicación de escritorio con web scraping en tiempo real, motor de coincidencia de presupuestos y generación automatizada de ofertas.',
+    tags: ['Python', 'PostgreSQL', 'Selenium', 'Tkinter', 'PyMuPDF'],
     dot: 'neon-2',
-  },
-  {
-    period: '2024 — 2025',
-    title: 'Proyectos académicos en equipo',
-    subtitle: 'CineMax · Byte_Click · Automatización',
-    dot: 'muted',
-  },
+  }
+  
 ]
 
 export const CERTS = [

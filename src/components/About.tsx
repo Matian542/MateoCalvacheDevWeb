@@ -11,7 +11,7 @@ const STATS = [
   { value: '15+', label: 'repos públicos', tone: 'text-neon' },
   { value: '6', label: 'proyectos destacados', tone: 'text-neon-2' },
   { value: '3', label: 'años programando', tone: 'text-neon' },
-  { value: 'Ing. de Software', label: 'Escuela Politécnica Nacional', tone: 'text-neon-2' },
+  { value: 'Ing. de Software', label: '8vo Semestre', tone: 'text-neon-2' },
 ]
 
 export function About() {
@@ -53,8 +53,9 @@ export function About() {
               className="h-[410px] w-full rounded-2xl border border-white/10 object-cover object-top"
             />
             <p className="rounded-2xl border border-white/10 bg-white/[.045] p-5 text-[14.5px] leading-relaxed text-zinc-400 backdrop-blur">
-              Estudiante de Ingeniería de Software en la Escuela Politécnica Nacional.
-              Apasionado por la automatización con IA, UI/UX y el manejo de desarrollo de software de calidad.
+              Estudiante de Ingeniería de Software en la Escuela Politécnica Nacional y Full-stack
+              developer con foco en automatización de procesos e integración de sistemas impulsados
+              por IA, apasionado por el diseño UI/UX.
             </p>
           </div>
         </div>

@@ -41,8 +41,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-9 max-w-[460px] font-mono text-[16px] leading-relaxed font-medium text-zinc-400">
-            Full-stack dev &amp; estudiante de <span className="text-zinc-200">Ing. de Software</span>{' '}
-            en la <span className="text-neon-2">EPN</span>. Apasionado por la automatizacion con IA, UI/UX y el desarrollo de software de calidad.
+            <span className="text-zinc-200">Full-stack developer</span> especializado en{' '}
+            <span className="text-neon-2">automatización con IA</span>. Diseño portales corporativos,
+            orquesto procesos internos.
           </p>
 
           <div className="mt-9 flex gap-3.5">
