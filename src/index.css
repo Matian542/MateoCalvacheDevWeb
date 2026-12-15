@@ -164,3 +164,409 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   Hero estilo Superhuman (solo la primera sección)
+   ========================================================= */
+.sh-logo {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--color-white);
+}
+.sh-logo:hover {
+  color: var(--color-white);
+}
+
+.sh-hero {
+  --sh-wine: #421d24;
+  --sh-violet: #714cb6;
+  --sh-lilac: #d4c7ff;
+  --sh-ink: #292827;
+  --sh-stone: #666666;
+  --sh-mist: #e3e3e2;
+  --sh-parchment: #f2f0eb;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  margin-top: -80px;
+  min-height: max(720px, 100svh);
+  background: #2c3a52;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+.sh-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 32%;
+}
+.sh-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(20, 28, 48, 0.5) 0%, rgba(20, 28, 48, 0.18) 42%, transparent 60%),
+    linear-gradient(180deg, rgba(20, 28, 48, 0.35) 0%, transparent 30%, transparent 70%, color-mix(in srgb, var(--sh-page) 55%, transparent) 92%, var(--sh-page) 100%);
+}
+.sh-hero-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 64px, 1200px);
+  margin-inline: auto;
+  padding: 150px 0 64px;
+}
+.sh-hero-copy {
+  max-width: 500px;
+  margin-bottom: 56px;
+}
+.sh-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(44px, 4.6vw, 64px);
+  font-weight: 460;
+  line-height: 1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.sh-hero-lead {
+  margin-top: 24px;
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 18px;
+  font-weight: 460;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+}
+/* Columna flotante: terminal + píldora alineadas (vidrio esmerilado) */
+.sh-hero-float {
+  position: absolute;
+  top: 170px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 360px;
+}
+.sh-hero-term,
+.sh-hero-pill {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+.sh-hero-term {
+  overflow: hidden;
+  border-radius: 16px;
+  font: 400 12.5px/1.75 var(--font-mono);
+}
+.sh-hero-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+.sh-hero-term-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+.sh-hero-term-bar span:first-child {
+  background: var(--sh-lilac);
+}
+.sh-hero-term-bar em {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.sh-hero-term-body {
+  padding: 14px 16px 16px;
+}
+.sh-hero-term-body p.gap {
+  margin-top: 10px;
+}
+.sh-hero-term-body p.muted {
+  color: rgba(255, 255, 255, 0.65);
+}
+.sh-hero-term-body b {
+  font-weight: 500;
+  color: var(--sh-lilac);
+}
+.sh-hero-term-body i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.7);
+}
+.sh-hero-term-body ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.sh-hero-term-body li {
+  padding: 4px 6px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 11.5px;
+  background: rgba(212, 199, 255, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(212, 199, 255, 0.35);
+}
+.sh-hero-term-body li.alt {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.sh-hero .caret {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-bottom: -3px;
+  background: var(--sh-lilac);
+}
+.sh-hero-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.sh-hero-pill span {
+  color: var(--sh-lilac);
+}
+
+/* Abanico de redes (misma animación, vidrio claro) */
+.sh-hero-fan {
+  display: flex;
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: auto;
+  margin-left: 16px;
+  padding: 0;
+}
+.sh-hero .fan-card {
+  width: 100px;
+  height: 112px;
+  margin: 0 -12px;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+.sh-hero .fan:hover .fan-card,
+.sh-hero .fan:focus-within .fan-card {
+  margin: 0 8px;
+  transform: rotate(0deg);
+}
+.sh-hero .fan-card:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+.sh-hero .fan-card svg,
+.sh-hero .fan-card:hover svg {
+  color: inherit;
+}
+.sh-hero .fan-card:hover {
+  color: var(--sh-violet);
+}
+.sh-fan-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 24px;
+}
+.sh-fan-label {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.sh-hero .fan-card:hover .sh-fan-label {
+  background: var(--sh-lilac);
+  color: var(--sh-ink);
+}
+
+@media (max-width: 1100px) {
+  .sh-hero-inner {
+    padding-top: 130px;
+  }
+  .sh-hero-photo {
+    object-position: 62% 30%;
+  }
+  .sh-hero-veil {
+    background: linear-gradient(180deg, rgba(20, 28, 48, 0.6) 0%, rgba(20, 28, 48, 0.25) 45%, color-mix(in srgb, var(--sh-page) 40%, transparent) 82%, var(--sh-page) 100%);
+  }
+  .sh-hero-float {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(100%, 380px);
+    margin-top: 48px;
+  }
+  .sh-hero-float {
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .sh-hero-inner {
+    width: min(100% - 36px, 1200px);
+    padding: 110px 0 48px;
+  }
+  .sh-hero h1 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+  .sh-hero-lead {
+    font-size: 16px;
+  }
+  .sh-hero-pill {
+    font-size: 12.5px;
+  }
+  .sh-hero .fan-card {
+    width: 88px;
+    height: 100px;
+  }
+}
+
+/* =========================================================
+   Modo claro: invierte la escala zinc/white de Tailwind.
+   Se activa con la clase .light en <html> (switch del header).
+   ========================================================= */
+:root {
+  --sh-page: #09090b;
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+  --sh-page: #f7f7f8;
+  --color-zinc-950: #f7f7f8;
+  --color-zinc-900: #eeeef0;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-600: #8b8b94;
+  --color-zinc-500: #6b6b74;
+  --color-zinc-400: #4b4b53;
+  --color-zinc-300: #3a3a41;
+  --color-zinc-200: #27272a;
+  --color-zinc-100: #18181b;
+  --color-zinc-50: #0b0b0d;
+  --color-white: #18181b;
+  --color-black: #ffffff;
+  --color-neon: #0891b2;
+  --color-neon-2: #9333ea;
+}
+html.light .text-cyan-300 {
+  color: #0e7490;
+}
+html.light .text-purple-300 {
+  color: #7e22ce;
+}
+html.light .stripes {
+  background:
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.05) 0 10px, transparent 10px 20px),
+    #e4e4e7;
+}
+html.light a:hover {
+  color: #0e7490;
+}
+/* Lo que va sobre la foto del hero siempre usa blanco real */
+.sh-hero,
+.sh-on-photo {
+  --color-white: #fff;
+}
+html {
+  transition: background-color 0.3s ease;
+}
+
+/* Switch de tema */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 58px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-white) 28%, transparent);
+  background: color-mix(in srgb, var(--color-white) 12%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--color-white);
+  cursor: pointer;
+}
+.theme-switch svg {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  opacity: 0.75;
+}
+.theme-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-white) 30%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.theme-switch[aria-checked='true'] .theme-switch-knob {
+  transform: translateX(28px);
+}
+html.light #contacto .fan-card {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: linear-gradient(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.4));
+  box-shadow: 0 18px 25px rgba(0, 0, 0, 0.12);
+}
+html.light #contacto .fan-card svg {
+  color: #18181b;
+}
+html.light #contacto .fan-card:hover svg {
+  color: var(--color-neon);
+}
+
+/* Carrusel del stack en modo claro: texto oscuro y tarjetas con más color */
+html.light .carousel-card {
+  --color-zinc-950: #1c1c22;
+  background: radial-gradient(
+    circle,
+    rgba(var(--card), 0.55) 0%,
+    rgba(var(--card), 0.85) 80%,
+    rgb(var(--card)) 100%
+  );
+  box-shadow: 0 12px 28px rgba(24, 24, 27, 0.12);
+}
+
+/* Abanico de Contacto en pantallas pequeñas: tarjetas más compactas para que quepan abiertas */
+@media (max-width: 640px) {
+  #contacto .fan-card {
+    width: 92px;
+    height: 104px;
+  }
+  #contacto .fan:hover .fan-card,
+  #contacto .fan:focus-within .fan-card {
+    margin: 0 4px;
+  }
+}

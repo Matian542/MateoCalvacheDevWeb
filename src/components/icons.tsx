@@ -10,7 +10,7 @@ import {
   SiTailwindcss,
   SiGit,
 } from 'react-icons/si'
-import { FaJava } from 'react-icons/fa'
+import { FaInstagram, FaJava } from 'react-icons/fa'
 
 type IconProps = { className?: string }
 
@@ -51,9 +51,13 @@ export function LinkedinIcon({ className = 'h-7 w-7' }: IconProps) {
   )
 }
 
+export function InstagramIcon({ className = 'h-7 w-7' }: IconProps) {
+  return <FaInstagram className={className} aria-hidden="true" />
+}
+
 export const SOCIAL_ICONS = {
   github: GithubIcon,
-  x: XIcon,
+  instagram: InstagramIcon,
   linkedin: LinkedinIcon,
 } as const
 

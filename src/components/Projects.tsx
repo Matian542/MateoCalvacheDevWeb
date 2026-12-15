@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { PROJECTS, type Project } from '../data/site'
 import { GithubIcon } from './icons'
+import { useLang } from '../i18n'
 
 function LivePreviewModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const { t } = useLang()
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -26,7 +28,7 @@ function LivePreviewModal({ project, onClose }: { project: Project; onClose: () 
       >
         <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-white/[.03] px-5 py-3">
           <span className="font-mono text-[13px] text-zinc-300">
-            {project.title} <span className="text-zinc-600">— vista en vivo</span>
+            {project.title} <span className="text-zinc-600">{t('liveView')}</span>
           </span>
           <div className="flex items-center gap-4">
             <a
@@ -35,14 +37,14 @@ function LivePreviewModal({ project, onClose }: { project: Project; onClose: () 
               rel="noreferrer"
               className="font-mono text-xs font-medium text-neon hover:underline"
             >
-              Abrir en pestaña nueva ↗
+              {t('openNewTab')}
             </a>
             <button
               type="button"
               onClick={onClose}
               className="rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-zinc-300 transition hover:border-neon/50 hover:text-neon"
             >
-              Cerrar ✕
+              {t('close')}
             </button>
           </div>
         </div>
@@ -54,6 +56,7 @@ function LivePreviewModal({ project, onClose }: { project: Project; onClose: () 
 
 export function Projects() {
   const [preview, setPreview] = useState<Project | null>(null)
+  const { t, tr } = useLang()
 
   return (
     <section id="proyectos" className="relative overflow-hidden py-16">
@@ -64,17 +67,17 @@ export function Projects() {
           background: 'radial-gradient(700px 380px at 80% 0%, rgba(34,211,238,.1), transparent 70%)',
         }}
       />
-      <div className="relative mx-auto max-w-6xl px-14">
-        <div className="flex items-end justify-between">
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-14">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[12.5px] font-medium tracking-[.26em] text-neon uppercase">
-              04 — Proyectos
+              {t('projectsEyebrow')}
             </p>
-            <h2 className="mt-3.5 text-[52px] leading-none font-bold tracking-[-0.03em] text-zinc-50">
-              Cosas que he construido
+            <h2 className="mt-3.5 text-[36px] leading-none sm:text-[52px] font-bold tracking-[-0.03em] text-zinc-50">
+              {t('projectsTitle')}
             </h2>
           </div>
-          <p className="font-mono text-[13.5px] text-zinc-500">hover → detalles</p>
+          <p className="font-mono text-[13.5px] text-zinc-500">{t('projectsHint')}</p>
         </div>
 
         <ul className="mt-11 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -97,12 +100,12 @@ export function Projects() {
                         style={{ width: '400%', height: '400%', transform: 'scale(0.25)' }}
                       />
                       <span className="absolute inset-0 flex items-center justify-center bg-black/0 font-mono text-[11px] font-medium text-white opacity-0 backdrop-blur-[1px] transition group-hover:bg-black/55 group-hover:opacity-100">
-                        Ver en vivo ↗
+                        {t('seeLive')}
                       </span>
                     </button>
                   ) : (
                     <div className="stripes flex h-[150px] items-center justify-center rounded-lg font-mono text-[11.5px] text-zinc-500">
-                      [ captura {project.title} ]
+                      [ {t('screenshot')} {project.title} ]
                     </div>
                   )}
                   <div>
@@ -118,7 +121,7 @@ export function Projects() {
                       />
                     </div>
                     <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-400">
-                      {project.description}
+                      {tr(project.description)}
                     </p>
                     <p className="mt-3 font-mono text-[11.5px] text-zinc-600">{project.stack}</p>
                   </div>
@@ -128,8 +131,8 @@ export function Projects() {
                   <span className="flex h-13 w-13 items-center justify-center rounded-2xl border-2 border-neon text-neon">
                     <GithubIcon className="h-6.5 w-6.5" />
                   </span>
-                  <strong className="mt-4 text-[21px] font-bold text-white">Ver detalles</strong>
-                  <p className="mt-3.5 text-[13.5px] leading-relaxed text-zinc-400">{project.long}</p>
+                  <strong className="mt-4 text-[21px] font-bold text-white">{t('seeDetails')}</strong>
+                  <p className="mt-3.5 text-[13.5px] leading-relaxed text-zinc-400">{tr(project.long)}</p>
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                     {project.liveUrl && (
                       <button
@@ -137,7 +140,7 @@ export function Projects() {
                         onClick={() => setPreview(project)}
                         className="rounded-lg bg-neon px-5 py-2.5 font-mono text-[13px] font-medium text-[#06171b] transition hover:bg-cyan-300"
                       >
-                        Vista en vivo
+                        {t('livePreview')}
                       </button>
                     )}
                     <a
@@ -146,7 +149,7 @@ export function Projects() {
                       rel="noreferrer"
                       className="rounded-lg border border-neon/35 bg-neon/10 px-5 py-2.5 font-mono text-[13px] font-medium text-neon transition hover:bg-neon/20"
                     >
-                      Ir a GitHub ↗
+                      {t('goGithub')}
                     </a>
                   </div>
                 </div>
