@@ -428,6 +428,9 @@
   }
 }
 @media (max-width: 760px) {
+  .sh-hero-photo {
+    object-position: 50% 30%;
+  }
   .sh-hero-inner {
     width: min(100% - 36px, 1200px);
     padding: 110px 0 48px;
