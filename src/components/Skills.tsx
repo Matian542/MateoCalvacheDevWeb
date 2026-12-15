@@ -1,12 +1,14 @@
 import type { CSSProperties } from 'react'
 import { SKILLS } from '../data/site'
 import { STACK_ICONS } from './icons'
+import { useLang } from '../i18n'
 
 const CARD_W = 130
 const CARD_H = 130
 const TRANSLATE_Z = Math.round((CARD_W + CARD_H) * 1.7)
 
 export function Skills({ speed = '24s' }: { speed?: string }) {
+  const { t } = useLang()
   return (
     <section id="stack" className="relative overflow-hidden py-16">
       <div
@@ -23,16 +25,17 @@ export function Skills({ speed = '24s' }: { speed?: string }) {
 
       <div className="relative text-center">
         <p className="font-mono text-[13px] font-medium tracking-[.28em] text-neon uppercase">
-          03 — Stack
+          {t('stackEyebrow')}
         </p>
-        <h2 className="mt-4 text-[64px] leading-tight font-bold tracking-[-0.035em] text-zinc-50">
-          Construyo cosas
+        <h2 className="mt-4 px-6 text-[40px] leading-tight sm:text-[64px] font-bold tracking-[-0.035em] text-zinc-50">
+          {t('stackTitleA')}
           <br />
-          <span className="text-transparent [-webkit-text-stroke:1.5px_#a855f7]">que sí escalan</span>
+          <span className="text-transparent [-webkit-text-stroke:1.5px_#a855f7]">{t('stackTitleB')}</span>
         </h2>
       </div>
 
-      <div className="relative flex h-[400px] items-center justify-center">
+      <div className="relative flex h-[280px] items-center justify-center sm:h-[400px]">
+        <div className="scale-[.6] sm:scale-[.8] lg:scale-100">
         <ul
           className="carousel"
           style={
@@ -61,6 +64,7 @@ export function Skills({ speed = '24s' }: { speed?: string }) {
             )
           })}
         </ul>
+        </div>
       </div>
     </section>
   )
